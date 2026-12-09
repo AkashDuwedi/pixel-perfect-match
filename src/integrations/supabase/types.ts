@@ -27,6 +27,7 @@ export type Database = {
           student_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           date?: string
@@ -91,6 +92,7 @@ export type Database = {
           school_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           grade_level?: number | null
@@ -131,6 +133,7 @@ export type Database = {
           student_id: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -186,6 +189,7 @@ export type Database = {
           school_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -234,6 +238,7 @@ export type Database = {
           key: string
           module: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
@@ -268,6 +273,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -315,6 +321,7 @@ export type Database = {
           permission_key: string
           role: Database["public"]["Enums"]["app_role"]
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -359,6 +366,7 @@ export type Database = {
           updated_at: string
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           academic_year?: string | null
           address?: string | null
@@ -415,6 +423,7 @@ export type Database = {
           school_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           capacity?: number
           class_id: string
@@ -485,6 +494,7 @@ export type Database = {
           subject: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           department?: string | null
@@ -540,6 +550,7 @@ export type Database = {
           is_primary: boolean
           student_id: string
         }
+        ComputedFields: never
         Insert: {
           guardian_id: string
           is_primary?: boolean
@@ -585,6 +596,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           admission_number: string
           bus_route?: string | null
@@ -660,6 +672,7 @@ export type Database = {
           school_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           class_id?: string | null
           code?: string | null
@@ -705,6 +718,7 @@ export type Database = {
           subject_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -769,6 +783,7 @@ export type Database = {
           updated_at: string
           weekday: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           end_time?: string | null
@@ -836,6 +851,7 @@ export type Database = {
           school_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -866,14 +882,14 @@ export type Database = {
     }
     Functions: {
       get_my_role: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: Database["public"]["Enums"]["app_role"]
       }
-      get_my_school_id: { Args: never; Returns: string }
+      get_my_school_id: { Args: Record<PropertyKey, never>; Returns: string }
       has_permission: { Args: { _key: string }; Returns: boolean }
-      is_admin: { Args: never; Returns: boolean }
-      is_family_role: { Args: never; Returns: boolean }
-      my_student_ids: { Args: never; Returns: string[] }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_family_role: { Args: Record<PropertyKey, never>; Returns: boolean }
+      my_student_ids: { Args: Record<PropertyKey, never>; Returns: string[] }
     }
     Enums: {
       app_role:
