@@ -4,6 +4,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import type { Database } from "@/integrations/supabase/types";
 
 const STAFF_INVITE_ROLES = [
   "principal",
@@ -120,7 +121,7 @@ export const inviteLogin = createServerFn({ method: "POST" })
     // their own school, so a foreign id simply won't resolve.
     let schoolId: string | null = null;
     let fullName = "";
-    let appRole: string;
+    let appRole: Database["public"]["Enums"]["app_role"];
 
     if (data.kind === "staff") {
       const { data: s, error } = await context.supabase
