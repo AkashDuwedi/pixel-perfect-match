@@ -3,8 +3,15 @@
 // own password and lands back on the app.
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
-import { KeyRound, MailCheck, RefreshCw } from "lucide-react";
-import { getAccessOverview, inviteLogin, resendLoginEmail, type AccessPerson } from "@/lib/access.functions";
+import { KeyRound, MailCheck, RefreshCw, MessageCircle } from "lucide-react";
+import {
+  createWhatsAppPasswordLink,
+  getAccessOverview,
+  inviteLogin,
+  resendLoginEmail,
+  type AccessPerson,
+} from "@/lib/access.functions";
+import { normalizeWhatsAppNumber, prepareWhatsAppInvitation } from "@/lib/whatsapp-invite";
 
 const STAFF_ROLE_OPTIONS = [
   { value: "principal", label: "Principal" },
@@ -35,13 +42,16 @@ export function AccessScreen({
   const fetchOverview = useServerFn(getAccessOverview);
   const inviteFn = useServerFn(inviteLogin);
   const resendFn = useServerFn(resendLoginEmail);
+  const passwordLinkFn = useServerFn(createWhatsAppPasswordLink);
 
   const [overview, setOverview] = useState<Awaited<ReturnType<typeof getAccessOverview>> | null>(null);
   const [error, setError] = useState("");
   const [emails, setEmails] = useState<Record<string, string>>({});
+  const [phones, setPhones] = useState<Record<string, string>>({});
   const [staffRoles, setStaffRoles] = useState<Record<string, string>>({});
   const [busyId, setBusyId] = useState<string | null>(null);
   const [log, setLog] = useState<string[]>([]);
+  const [whatsAppFallback, setWhatsAppFallback] = useState<{ url: string; name: string } | null>(null);
   const [selectedSchool, setSelectedSchool] = useState(schoolId ?? "");
 
   async function refresh() {
@@ -81,8 +91,59 @@ export function AccessScreen({
       await refresh();
     } catch (e) {
       setLog((l) => [`✗ ${p.name}: ${(e as Error).message}`, ...l]);
+    } finally {
+      setBusyId(null);
     }
-    setBusyId(null);
+  }
+
+  async function shareViaWhatsApp(p: AccessPerson, kind: Group) {
+    const phone = phones[p.id] ?? p.phone ?? "";
+    if (!normalizeWhatsAppNumber(phone)) {
+      setLog((l) => [`✗ ${p.name}: enter a WhatsApp number with country code (8–15 digits)`, ...l]);
+      return;
+    }
+    const email = (emails[p.id] ?? p.email ?? "").trim();
+    if (!p.profileId && !email) {
+      setLog((l) => [`✗ ${p.name}: enter the login email first`, ...l]);
+      return;
+    }
+
+    // Reserve the new tab while this is still a direct click, before awaiting the server.
+    const shareWindow = window.open("about:blank", "_blank");
+    if (shareWindow) shareWindow.opener = null;
+    setWhatsAppFallback(null);
+    setBusyId(p.id);
+    try {
+      const prepared = await prepareWhatsAppInvitation(
+        {
+          kind,
+          personId: p.id,
+          profileId: p.profileId,
+          name: p.name,
+          email,
+          phone,
+          role: kind === "staff" ? staffRoles[p.id] || "teacher" : undefined,
+        },
+        {
+          invite: async (data) => inviteFn({ data: data as never }),
+          createPasswordLink: async (data) => passwordLinkFn({ data }),
+        },
+      );
+
+      if (shareWindow) {
+        shareWindow.location.href = prepared.whatsAppUrl;
+        setLog((l) => [`✓ ${p.name} — WhatsApp message is ready; review it and tap Send`, ...l]);
+      } else {
+        setWhatsAppFallback({ url: prepared.whatsAppUrl, name: p.name });
+        setLog((l) => [`✓ ${p.name} — login is ready; open WhatsApp below and tap Send`, ...l]);
+      }
+      await refresh();
+    } catch (e) {
+      shareWindow?.close();
+      setLog((l) => [`✗ ${p.name}: ${(e as Error).message}`, ...l]);
+    } finally {
+      setBusyId(null);
+    }
   }
 
   async function resend(p: AccessPerson) {
@@ -118,20 +179,37 @@ export function AccessScreen({
       </div>
       {extra}
       {p.profileId ? (
-        <span className="text-xs text-muted-foreground inline-flex items-center gap-1"><MailCheck size={14} /> {p.email}
-          <button className={btn2 + " ml-2"} disabled={busyId === p.id} onClick={() => resend(p)}>
+        <>
+          <span className="text-xs text-muted-foreground inline-flex items-center gap-1"><MailCheck size={14} /> {p.email ?? "Login active"}</span>
+          <button className={btn2 + " inline-flex items-center gap-1"} disabled={busyId === p.id} onClick={() => resend(p)}>
             {busyId === p.id ? "Sending…" : "Resend email"}
-          </button></span>
+          </button>
+          <button className={btn2 + " inline-flex items-center gap-1"} disabled={busyId === p.id} onClick={() => shareViaWhatsApp(p, kind)}>
+            <MessageCircle size={14} /> {busyId === p.id ? "Preparing…" : "Password link on WhatsApp"}
+          </button>
+        </>
       ) : (
         <>
           <input
             className={input + " max-w-56"}
             placeholder="email@example.com"
+            type="email"
             value={emails[p.id] ?? p.email ?? ""}
             onChange={(e) => setEmails((m) => ({ ...m, [p.id]: e.target.value }))}
           />
+          <input
+            className={input + " max-w-48"}
+            type="tel"
+            placeholder="WhatsApp +91…"
+            aria-label={`WhatsApp number for ${p.name}, include country code`}
+            value={phones[p.id] ?? p.phone ?? ""}
+            onChange={(e) => setPhones((m) => ({ ...m, [p.id]: e.target.value }))}
+          />
           <button className={btn2} disabled={busyId === p.id} onClick={() => invite(p, kind)}>
             {busyId === p.id ? "Sending…" : "Send invite"}
+          </button>
+          <button className={btn2 + " inline-flex items-center gap-1"} disabled={busyId === p.id} onClick={() => shareViaWhatsApp(p, kind)}>
+            <MessageCircle size={14} /> {busyId === p.id ? "Preparing…" : "Invite on WhatsApp"}
           </button>
         </>
       )}
@@ -145,14 +223,14 @@ export function AccessScreen({
         <h1 className="text-xl font-semibold text-foreground">Access &amp; Logins</h1>
       </div>
       <p className="text-sm text-muted-foreground mb-5">
-        Send an invite and the person gets an email with a link to set their own password. Their menus and
-        permissions come automatically from their role. Invited staff, parents and students only ever see your school's data.
+        Email invites send a password setup link. WhatsApp prepares a message with the login email and a secure setup link;
+        review it and tap Send in WhatsApp. Never share a temporary password. Roles and school access are applied automatically.
       </p>
 
       {isSuperadmin && schools.length > 0 && (
         <div className={card}>
           <label className="text-sm font-medium block mb-1">School</label>
-          <select className={input} value={selectedSchool} onChange={(e) => setSelectedSchool(e.target.value)}>
+          <select className={input} value={selectedSchool} onChange={(e) => { setSelectedSchool(e.target.value); setWhatsAppFallback(null); }}>
             <option value="">All schools</option>
             {schools.map((s) => <option key={s.id} value={s.id}>{s.name} ({s.code})</option>)}
           </select>
@@ -177,6 +255,18 @@ export function AccessScreen({
           ))}
         </div>
       </div>
+
+      {whatsAppFallback && (
+        <div className={card} role="status">
+          <p className="text-sm text-foreground mb-2">The login link for {whatsAppFallback.name} is ready. WhatsApp did not open automatically.</p>
+          <a className={btn + " no-underline"} href={whatsAppFallback.url} target="_blank" rel="noopener noreferrer">
+            <MessageCircle size={16} /> Open WhatsApp and tap Send
+          </a>
+          <button className={btn2 + " ml-2"} onClick={() => setWhatsAppFallback(null)}>Dismiss</button>
+        </div>
+      )}
+
+      <p className="text-xs text-muted-foreground mb-5">WhatsApp numbers must include their country code (for example, +91). The message opens as a draft; it is sent only after you tap Send in WhatsApp.</p>
 
       <div className={card}>
         <div className="flex items-center justify-between mb-2">
