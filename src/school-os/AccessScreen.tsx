@@ -178,6 +178,14 @@ export function AccessScreen({
         <div className="text-xs text-muted-foreground">{p.subtitle}</div>
       </div>
       {extra}
+      <input
+        className={input + " max-w-48"}
+        type="tel"
+        placeholder="WhatsApp +91…"
+        aria-label={`WhatsApp number for ${p.name}, include country code`}
+        value={phones[p.id] ?? p.phone ?? ""}
+        onChange={(e) => setPhones((m) => ({ ...m, [p.id]: e.target.value }))}
+      />
       {p.profileId ? (
         <>
           <span className="text-xs text-muted-foreground inline-flex items-center gap-1"><MailCheck size={14} /> {p.email ?? "Login active"}</span>
@@ -196,14 +204,6 @@ export function AccessScreen({
             type="email"
             value={emails[p.id] ?? p.email ?? ""}
             onChange={(e) => setEmails((m) => ({ ...m, [p.id]: e.target.value }))}
-          />
-          <input
-            className={input + " max-w-48"}
-            type="tel"
-            placeholder="WhatsApp +91…"
-            aria-label={`WhatsApp number for ${p.name}, include country code`}
-            value={phones[p.id] ?? p.phone ?? ""}
-            onChange={(e) => setPhones((m) => ({ ...m, [p.id]: e.target.value }))}
           />
           <button className={btn2} disabled={busyId === p.id} onClick={() => invite(p, kind)}>
             {busyId === p.id ? "Sending…" : "Send invite"}
