@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Pixel Perfect Match",
+    "slug": "pe682a1a301c24df3a87992afe94f8338",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "pe682a1a301c24df3a87992afe94f8338",
+    "platforms": ["ios", "android", "web"],
+    "ios": {
+      "supportsTablet": false,
+      "requireFullScreen": true,
+      "bundleIdentifier": "app.pixelperfectmatch.c3632g"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "./plugins/lovable-android-min-sdk",
+      "expo-router",
+      "expo-asset",
+      "expo-status-bar",
+      "expo-web-browser",
+      "expo-image",
+      "expo-font"
+    ],
+    "android": {
+      "package": "app.pixelperfectmatch.c3632g"
+    }
+  }
+}
