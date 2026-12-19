@@ -1,17 +1,21 @@
 {
   "expo": {
-    "name": "Pixel Perfect Match",
-    "slug": "pe682a1a301c24df3a87992afe94f8338",
+    "name": "Vedaalay",
+    "slug": "vedaalay-school-os",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
-    "scheme": "pe682a1a301c24df3a87992afe94f8338",
-    "platforms": ["ios", "android", "web"],
+    "scheme": "vedaalay",
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
-      "bundleIdentifier": "app.pixelperfectmatch.c3632g"
+      "bundleIdentifier": "com.vedaalay.schoolos"
     },
     "web": {
       "bundler": "metro",
@@ -24,10 +28,11 @@
       "expo-status-bar",
       "expo-web-browser",
       "expo-image",
-      "expo-font"
+      "expo-font",
+      "expo-secure-store"
     ],
     "android": {
-      "package": "app.pixelperfectmatch.c3632g"
+      "package": "com.vedaalay.schoolos"
     }
   }
 }

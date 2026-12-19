@@ -1,3 +1,5 @@
+Use the Expo app in `expo/` for native mobile; its school-data calls use typed API routes and the signed-in user’s access policies.
+
 <!-- LOVABLE:BEGIN -->
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
