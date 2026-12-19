@@ -1,0 +1,1036 @@
+{
+  "apiVersion": 1,
+  "unknownEnumValue": "__unknown__",
+  "operations": [
+    {
+      "name": "getMe",
+      "method": "GET",
+      "path": "/api/public/me",
+      "file": "src/routes/api/public/me.ts",
+      "summary": "The signed-in person's saved name, role and school",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "role": {
+            "type": "string"
+          },
+          "accessMessage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "school": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "code": {
+                    "type": "string"
+                  },
+                  "city": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "board": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "academicYear": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "code",
+                  "city",
+                  "board",
+                  "academicYear"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "name",
+          "phone",
+          "role",
+          "accessMessage",
+          "school"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getOverview",
+      "method": "GET",
+      "path": "/api/public/overview",
+      "file": "src/routes/api/public/overview.ts",
+      "summary": "Today's figures for the signed-in person's role and school",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "weekday": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7
+          }
+        },
+        "required": [
+          "date",
+          "weekday"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "counts": {
+            "type": "object",
+            "properties": {
+              "schools": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "students": {
+                "type": "number"
+              },
+              "staff": {
+                "type": "number"
+              },
+              "sections": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "schools",
+              "students",
+              "staff",
+              "sections"
+            ],
+            "additionalProperties": false
+          },
+          "attendance": {
+            "type": "object",
+            "properties": {
+              "present": {
+                "type": "number"
+              },
+              "absent": {
+                "type": "number"
+              },
+              "marked": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "present",
+              "absent",
+              "marked"
+            ],
+            "additionalProperties": false
+          },
+          "fees": {
+            "type": "object",
+            "properties": {
+              "billed": {
+                "type": "number"
+              },
+              "collected": {
+                "type": "number"
+              },
+              "dueInvoices": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "billed",
+              "collected",
+              "dueInvoices"
+            ],
+            "additionalProperties": false
+          },
+          "today": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "period": {
+                  "type": "number"
+                },
+                "subject": {
+                  "type": "string"
+                },
+                "section": {
+                  "type": "string"
+                },
+                "startTime": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "endTime": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "room": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "period",
+                "subject",
+                "section",
+                "startTime",
+                "endTime",
+                "room"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "classLabel": {
+                  "type": "string"
+                },
+                "daysPresent": {
+                  "type": "number"
+                },
+                "daysMarked": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "classLabel",
+                "daysPresent",
+                "daysMarked"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "counts",
+          "attendance",
+          "fees",
+          "today",
+          "children"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getSectionAttendance",
+      "method": "GET",
+      "path": "/api/public/attendance",
+      "file": "src/routes/api/public/attendance.ts",
+      "summary": "One section's students with their mark for a date",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "sectionId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          }
+        },
+        "required": [
+          "sectionId",
+          "date"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "students": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "rollNumber": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "status": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "rollNumber",
+                "status"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "students"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getTimetable",
+      "method": "GET",
+      "path": "/api/public/timetable",
+      "file": "src/routes/api/public/timetable.ts",
+      "summary": "A weekday's periods: the caller's own, their child's, or one section's",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "weekday": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7
+          },
+          "sectionId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          }
+        },
+        "required": [
+          "weekday"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string"
+          },
+          "periods": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "period": {
+                  "type": "number"
+                },
+                "subject": {
+                  "type": "string"
+                },
+                "section": {
+                  "type": "string"
+                },
+                "teacher": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "startTime": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "endTime": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "room": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "period",
+                "subject",
+                "section",
+                "teacher",
+                "startTime",
+                "endTime",
+                "room"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "scope",
+          "periods"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listFees",
+      "method": "GET",
+      "path": "/api/public/fees",
+      "file": "src/routes/api/public/fees.ts",
+      "summary": "Fee invoices the signed-in person may see, unpaid first",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        }
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "invoices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "studentName": {
+                  "type": "string"
+                },
+                "admissionNumber": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "amount": {
+                  "type": "number"
+                },
+                "paidAmount": {
+                  "type": "number"
+                },
+                "dueDate": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "paidOn": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "receiptNo": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "status": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "studentName",
+                "admissionNumber",
+                "amount",
+                "paidAmount",
+                "dueDate",
+                "paidOn",
+                "receiptNo",
+                "status"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "nextOffset": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "invoices",
+          "nextOffset"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listSchools",
+      "method": "GET",
+      "path": "/api/public/schools",
+      "file": "src/routes/api/public/schools.ts",
+      "summary": "Schools the signed-in person may see",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        }
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "schools": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string"
+                },
+                "city": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "isActive": {
+                  "type": "boolean"
+                },
+                "plan": {
+                  "type": "string"
+                },
+                "subscriptionStatus": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "code",
+                "city",
+                "isActive",
+                "plan",
+                "subscriptionStatus"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "nextOffset": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "schools",
+          "nextOffset"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listSections",
+      "method": "GET",
+      "path": "/api/public/sections",
+      "file": "src/routes/api/public/sections.ts",
+      "summary": "Class sections the signed-in person may see",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "sections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "label"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "sections"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listStaff",
+      "method": "GET",
+      "path": "/api/public/staff",
+      "file": "src/routes/api/public/staff.ts",
+      "summary": "Staff the signed-in person may see, a page at a time",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "search": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        }
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "staff": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "employeeCode": {
+                  "type": "string"
+                },
+                "designation": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "department": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "subject": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "status": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "employeeCode",
+                "designation",
+                "department",
+                "subject",
+                "status"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "nextOffset": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "staff",
+          "nextOffset"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listStudents",
+      "method": "GET",
+      "path": "/api/public/students",
+      "file": "src/routes/api/public/students.ts",
+      "summary": "Students the signed-in person may see, a page at a time",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "search": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        }
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "students": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "admissionNumber": {
+                  "type": "string"
+                },
+                "rollNumber": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "classLabel": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "admissionNumber",
+                "rollNumber",
+                "classLabel",
+                "status"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "nextOffset": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "students",
+          "nextOffset"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "saveSectionAttendance",
+      "method": "POST",
+      "path": "/api/public/attendance",
+      "file": "src/routes/api/public/attendance.ts",
+      "summary": "Save a section's attendance marks for a date",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "sectionId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "marks": {
+            "minItems": 1,
+            "maxItems": 300,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "studentId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "present",
+                    "absent"
+                  ]
+                }
+              },
+              "required": [
+                "studentId",
+                "status"
+              ]
+            }
+          }
+        },
+        "required": [
+          "sectionId",
+          "date",
+          "marks"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "saved": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "saved"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "sources": {
+    "expo/lib/lovable-api-version.ts": "sha256:bbc28bb4d07a1e7199dd69f190bbfaac8cdd318c897aebaf1647153f5536ce16",
+    "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
+    "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
+    "src/lib/mobile-scope.server.ts": "sha256:2a72911db0dd7607b291ca50e727a61699eb5e192c18ff60017f2df7ba31a1b3",
+    "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
+    "src/routes/api/public/attendance.ts": "sha256:5c45e73186e096085b6afdbd88d1b7b54d432eff82cde1e6afa7cf540468b682",
+    "src/routes/api/public/fees.ts": "sha256:557e8cbd7d9b76d790583c3c52427861df8204bdc78ff90f4429a1594146d960",
+    "src/routes/api/public/me.ts": "sha256:9b4bfd418f44277519fb5817b063313c0067bf46b2bc87d1274a2c1c89848370",
+    "src/routes/api/public/overview.ts": "sha256:5d222ca192522086bf61ab6f1266ce9d75c5d4419d9e232cf32681e15e4773be",
+    "src/routes/api/public/schools.ts": "sha256:9cc327e8071f35bffaa1561e912ccc02f7ab74e265c23397656a5487142ac7b8",
+    "src/routes/api/public/sections.ts": "sha256:829f0d8302811731018c97904d0d41441f61839b7707bed5c324a0e1a44ba204",
+    "src/routes/api/public/staff.ts": "sha256:065a1e585a736ffb46eedf937737db864773dabffdba5022d2b9ad3d44a2117b",
+    "src/routes/api/public/students.ts": "sha256:79cff87eae8bbbfc6e9392839bb9f093600ca334ce121ca048206d4452ba195e",
+    "src/routes/api/public/timetable.ts": "sha256:930563319effed20475ed9c53f13072a8203040ee7812e14747c0cc83eb72f5e",
+    "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b"
+  }
+}

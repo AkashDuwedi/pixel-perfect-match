@@ -13,6 +13,15 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as StudentsRouteImport } from './routes/students'
+import { Route as ApiPublicAttendanceRouteImport } from './routes/api/public/attendance'
+import { Route as ApiPublicFeesRouteImport } from './routes/api/public/fees'
+import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
+import { Route as ApiPublicOverviewRouteImport } from './routes/api/public/overview'
+import { Route as ApiPublicSchoolsRouteImport } from './routes/api/public/schools'
+import { Route as ApiPublicSectionsRouteImport } from './routes/api/public/sections'
+import { Route as ApiPublicStaffRouteImport } from './routes/api/public/staff'
+import { Route as ApiPublicStudentsRouteImport } from './routes/api/public/students'
+import { Route as ApiPublicTimetableRouteImport } from './routes/api/public/timetable'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 
 const IndexRoute = IndexRouteImport.update({
@@ -35,6 +44,51 @@ const StudentsRoute = StudentsRouteImport.update({
   path: '/students',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAttendanceRoute = ApiPublicAttendanceRouteImport.update({
+  id: '/api/public/attendance',
+  path: '/api/public/attendance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicFeesRoute = ApiPublicFeesRouteImport.update({
+  id: '/api/public/fees',
+  path: '/api/public/fees',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMeRoute = ApiPublicMeRouteImport.update({
+  id: '/api/public/me',
+  path: '/api/public/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicOverviewRoute = ApiPublicOverviewRouteImport.update({
+  id: '/api/public/overview',
+  path: '/api/public/overview',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicSchoolsRoute = ApiPublicSchoolsRouteImport.update({
+  id: '/api/public/schools',
+  path: '/api/public/schools',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicSectionsRoute = ApiPublicSectionsRouteImport.update({
+  id: '/api/public/sections',
+  path: '/api/public/sections',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicStaffRoute = ApiPublicStaffRouteImport.update({
+  id: '/api/public/staff',
+  path: '/api/public/staff',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicStudentsRoute = ApiPublicStudentsRouteImport.update({
+  id: '/api/public/students',
+  path: '/api/public/students',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicTimetableRoute = ApiPublicTimetableRouteImport.update({
+  id: '/api/public/timetable',
+  path: '/api/public/timetable',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
   id: '/api/public/version',
   path: '/api/public/version',
@@ -46,6 +100,15 @@ export interface FileRoutesByFullPath {
   '/onboarding': typeof OnboardingRoute
   '/reset-password': typeof ResetPasswordRoute
   '/students': typeof StudentsRoute
+  '/api/public/attendance': typeof ApiPublicAttendanceRoute
+  '/api/public/fees': typeof ApiPublicFeesRoute
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/overview': typeof ApiPublicOverviewRoute
+  '/api/public/schools': typeof ApiPublicSchoolsRoute
+  '/api/public/sections': typeof ApiPublicSectionsRoute
+  '/api/public/staff': typeof ApiPublicStaffRoute
+  '/api/public/students': typeof ApiPublicStudentsRoute
+  '/api/public/timetable': typeof ApiPublicTimetableRoute
   '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRoutesByTo {
@@ -53,6 +116,15 @@ export interface FileRoutesByTo {
   '/onboarding': typeof OnboardingRoute
   '/reset-password': typeof ResetPasswordRoute
   '/students': typeof StudentsRoute
+  '/api/public/attendance': typeof ApiPublicAttendanceRoute
+  '/api/public/fees': typeof ApiPublicFeesRoute
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/overview': typeof ApiPublicOverviewRoute
+  '/api/public/schools': typeof ApiPublicSchoolsRoute
+  '/api/public/sections': typeof ApiPublicSectionsRoute
+  '/api/public/staff': typeof ApiPublicStaffRoute
+  '/api/public/students': typeof ApiPublicStudentsRoute
+  '/api/public/timetable': typeof ApiPublicTimetableRoute
   '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRoutesById {
@@ -61,6 +133,15 @@ export interface FileRoutesById {
   '/onboarding': typeof OnboardingRoute
   '/reset-password': typeof ResetPasswordRoute
   '/students': typeof StudentsRoute
+  '/api/public/attendance': typeof ApiPublicAttendanceRoute
+  '/api/public/fees': typeof ApiPublicFeesRoute
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/overview': typeof ApiPublicOverviewRoute
+  '/api/public/schools': typeof ApiPublicSchoolsRoute
+  '/api/public/sections': typeof ApiPublicSectionsRoute
+  '/api/public/staff': typeof ApiPublicStaffRoute
+  '/api/public/students': typeof ApiPublicStudentsRoute
+  '/api/public/timetable': typeof ApiPublicTimetableRoute
   '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRouteTypes {
@@ -70,6 +151,15 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/reset-password'
     | '/students'
+    | '/api/public/attendance'
+    | '/api/public/fees'
+    | '/api/public/me'
+    | '/api/public/overview'
+    | '/api/public/schools'
+    | '/api/public/sections'
+    | '/api/public/staff'
+    | '/api/public/students'
+    | '/api/public/timetable'
     | '/api/public/version'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -77,6 +167,15 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/reset-password'
     | '/students'
+    | '/api/public/attendance'
+    | '/api/public/fees'
+    | '/api/public/me'
+    | '/api/public/overview'
+    | '/api/public/schools'
+    | '/api/public/sections'
+    | '/api/public/staff'
+    | '/api/public/students'
+    | '/api/public/timetable'
     | '/api/public/version'
   id:
     | '__root__'
@@ -84,6 +183,15 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/reset-password'
     | '/students'
+    | '/api/public/attendance'
+    | '/api/public/fees'
+    | '/api/public/me'
+    | '/api/public/overview'
+    | '/api/public/schools'
+    | '/api/public/sections'
+    | '/api/public/staff'
+    | '/api/public/students'
+    | '/api/public/timetable'
     | '/api/public/version'
   fileRoutesById: FileRoutesById
 }
@@ -92,6 +200,15 @@ export interface RootRouteChildren {
   OnboardingRoute: typeof OnboardingRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   StudentsRoute: typeof StudentsRoute
+  ApiPublicAttendanceRoute: typeof ApiPublicAttendanceRoute
+  ApiPublicFeesRoute: typeof ApiPublicFeesRoute
+  ApiPublicMeRoute: typeof ApiPublicMeRoute
+  ApiPublicOverviewRoute: typeof ApiPublicOverviewRoute
+  ApiPublicSchoolsRoute: typeof ApiPublicSchoolsRoute
+  ApiPublicSectionsRoute: typeof ApiPublicSectionsRoute
+  ApiPublicStaffRoute: typeof ApiPublicStaffRoute
+  ApiPublicStudentsRoute: typeof ApiPublicStudentsRoute
+  ApiPublicTimetableRoute: typeof ApiPublicTimetableRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
 
@@ -125,6 +242,69 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StudentsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/attendance': {
+      id: '/api/public/attendance'
+      path: '/api/public/attendance'
+      fullPath: '/api/public/attendance'
+      preLoaderRoute: typeof ApiPublicAttendanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/fees': {
+      id: '/api/public/fees'
+      path: '/api/public/fees'
+      fullPath: '/api/public/fees'
+      preLoaderRoute: typeof ApiPublicFeesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/me': {
+      id: '/api/public/me'
+      path: '/api/public/me'
+      fullPath: '/api/public/me'
+      preLoaderRoute: typeof ApiPublicMeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/overview': {
+      id: '/api/public/overview'
+      path: '/api/public/overview'
+      fullPath: '/api/public/overview'
+      preLoaderRoute: typeof ApiPublicOverviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/schools': {
+      id: '/api/public/schools'
+      path: '/api/public/schools'
+      fullPath: '/api/public/schools'
+      preLoaderRoute: typeof ApiPublicSchoolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/sections': {
+      id: '/api/public/sections'
+      path: '/api/public/sections'
+      fullPath: '/api/public/sections'
+      preLoaderRoute: typeof ApiPublicSectionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/staff': {
+      id: '/api/public/staff'
+      path: '/api/public/staff'
+      fullPath: '/api/public/staff'
+      preLoaderRoute: typeof ApiPublicStaffRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/students': {
+      id: '/api/public/students'
+      path: '/api/public/students'
+      fullPath: '/api/public/students'
+      preLoaderRoute: typeof ApiPublicStudentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/timetable': {
+      id: '/api/public/timetable'
+      path: '/api/public/timetable'
+      fullPath: '/api/public/timetable'
+      preLoaderRoute: typeof ApiPublicTimetableRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/version': {
       id: '/api/public/version'
       path: '/api/public/version'
@@ -140,6 +320,15 @@ const rootRouteChildren: RootRouteChildren = {
   OnboardingRoute: OnboardingRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   StudentsRoute: StudentsRoute,
+  ApiPublicAttendanceRoute: ApiPublicAttendanceRoute,
+  ApiPublicFeesRoute: ApiPublicFeesRoute,
+  ApiPublicMeRoute: ApiPublicMeRoute,
+  ApiPublicOverviewRoute: ApiPublicOverviewRoute,
+  ApiPublicSchoolsRoute: ApiPublicSchoolsRoute,
+  ApiPublicSectionsRoute: ApiPublicSectionsRoute,
+  ApiPublicStaffRoute: ApiPublicStaffRoute,
+  ApiPublicStudentsRoute: ApiPublicStudentsRoute,
+  ApiPublicTimetableRoute: ApiPublicTimetableRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
 export const routeTree = rootRouteImport
