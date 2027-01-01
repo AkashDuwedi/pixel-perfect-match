@@ -1,0 +1,32 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "Vedaalay",
+        "subtitle": "Your space to explore",
+        "description": "Vedaalay is a mobile app built with a clean, modern design and smooth, responsive interactions.\n\nThe interface uses fluid animation, soft gradients and subtle haptic feedback so every tap feels polished.\n\nYour information stays protected through secure on-device storage, and you can sign in to keep your account in sync.\n\nNotifications keep you informed, and quick actions from your home screen take you where you want to go faster.\n\nDownload it and see how it grows.",
+        "keywords": [
+          "app",
+          "mobile",
+          "account",
+          "sync",
+          "secure",
+          "notifications",
+          "design",
+          "tools"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "Vedaalay",
+        "shortDescription": "A clean, smooth mobile app with secure sign-in and helpful notifications.",
+        "fullDescription": "Vedaalay is a mobile app designed around a clean, modern look and smooth, responsive interaction.\n\nThe interface uses fluid animation, soft gradients and subtle haptic feedback, so navigating feels polished and natural on your Android phone.\n\nSecurity matters. Sensitive information is kept in secure on-device storage, and signing in to an account lets your data stay in sync.\n\nStay informed with notifications, and jump straight to what you need with quick actions from your home screen.\n\nInstall it today and explore a fast, tidy experience built with care."
+      }
+    }
+  }
+}
