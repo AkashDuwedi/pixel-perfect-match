@@ -32,7 +32,8 @@
       "expo-secure-store"
     ],
     "android": {
-      "package": "com.vedaalay.schoolos"
+      "package": "com.vedaalay.schoolos",
+      "versionCode": 2
     }
   }
 }
