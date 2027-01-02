@@ -14,3 +14,8 @@ export const tabs: AppTab[] = [
   { name: "work", title: "Work", sf: { default: "square.grid.2x2", selected: "square.grid.2x2.fill" }, md: "grid_view", web: "grid_view" },
   { name: "account", title: "Account", sf: { default: "person.crop.circle", selected: "person.crop.circle.fill" }, md: "account_circle", web: "account_circle" },
 ];
+
+/** Selected-tab colour on the phones' tab bars and Quick view's. */
+export const accent = "#4338ca";
+/** Android's selected-tab pill. */
+export const accentTint = "#e0e7ff";
